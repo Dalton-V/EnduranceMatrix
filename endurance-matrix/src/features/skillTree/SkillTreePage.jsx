@@ -5,6 +5,7 @@ import { evaluateSkill, getSummary, newlyAvailable, STATES } from './progression
 import { emptyProgress, MAX_IMPORT_SIZE, mergeProgress, parseProgress, updateSkill } from './progressStorage.js'
 import { useSkillProgress } from './useSkillProgress.js'
 import { focusPath } from './treeLayout.js'
+import Icon from '../../components/Icon.jsx'
 import SkillMap from './SkillMap.jsx'
 import SkillDetails from './SkillDetails.jsx'
 import './skillTree.css'
@@ -182,9 +183,9 @@ function SkillTree({ catalog }) {
       </div>
     </section>
     <div className="st-stats" aria-label="Progress overview">
-      <div><strong>{summary.mastered}<small> / {catalog.skills.length}</small></strong><span>Skills mastered</span></div>
-      <div><strong>{summary.started}</strong><span>In progress</span></div>
-      <div><strong>{summary.ready}</strong><span>Ready to test</span></div>
+      <div><i className="st-stat-icon"><Icon name="flag" size={19}/></i><strong>{summary.mastered}<small> / {catalog.skills.length}</small></strong><span>Skills mastered</span></div>
+      <div><i className="st-stat-icon"><Icon name="pulse" size={19}/></i><strong>{summary.started}</strong><span>In progress</span></div>
+      <div><i className="st-stat-icon"><Icon name="check" size={19}/></i><strong>{summary.ready}</strong><span>Ready to test</span></div>
     </div>
 
     <section className="st-card st-explore" aria-labelledby="st-map-title">

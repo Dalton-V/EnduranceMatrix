@@ -11,5 +11,5 @@ export async function loadPlanCatalog() {
   const names = new Map(plans.map(plan => [plan.file.replace(/^plans\//, ''), plan.name]))
   const files = [...names.keys()]
   const defaults = [...new Set([...DEFAULT_PLAN_FILES.filter(file => names.has(file)), ...files])].slice(0, 3)
-  return { files, names, defaults }
+  return { entries: plans.map(plan => ({ ...plan, file: plan.file.replace(/^plans\//, '') })), files, names, defaults }
 }

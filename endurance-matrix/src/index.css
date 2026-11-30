@@ -1,37 +1,114 @@
-@import "tailwindcss";
-
-@theme {
-  --font-sans: "Inter", "Avenir Next", "Segoe UI", sans-serif;
-}
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
 
 :root {
-  font-family: "Inter", "Avenir Next", "Segoe UI", sans-serif;
-  color: #10263b;
-  background: #f8fafc;
+  font-family: 'Inter Variable', Inter, 'Segoe UI', sans-serif;
+  --canvas: #f6f7fa;
+  --surface: #fff;
+  --inset: #f5f5f9;
+  --ink: #201e32;
+  --muted: #646578;
+  --line: #e1e1ea;
+  --accent: #6658df;
+  --action: #594bcb;
+  --on-action: white;
+  --soft: #efedfc;
+  --success: #187f70;
+  --warning: #97621d;
+  --danger: #b04454;
+  --shadow: 0 2px 6px #22213a05;
+  --tone-violet: #7159cc;
+  --tone-teal: #198477;
+  --tone-amber: #aa642c;
+  --tone-blue: #426cbb;
+  --tone-rose: #b0457d;
+  --tone-olive: #6a7831;
+  color-scheme: light;
   font-synthesis: none;
-  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
-
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #10131b;
+  --surface: #1b202c;
+  --inset: #222837;
+  --ink: #f3f1fb;
+  --muted: #adb2c4;
+  --line: #353b4d;
+  --accent: #aa9afc;
+  --action: #ac9dfd;
+  --on-action: #1d153e;
+  --soft: #302b50;
+  --success: #6ad4bb;
+  --warning: #f2b87d;
+  --danger: #ff99a7;
+  --shadow: none;
+  --tone-violet: #b39dff;
+  --tone-teal: #66cfb9;
+  --tone-amber: #efb277;
+  --tone-blue: #8eb7fe;
+  --tone-rose: #f59ac1;
+  --tone-olive: #bbcc79;
+}
 * {
   box-sizing: border-box;
 }
-
 body {
   margin: 0;
-  min-width: 320px;
+  min-width: 0;
+  background: var(--canvas);
+  color: var(--ink);
 }
-
+button,
+select,
+summary,
+input[type='date'] {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
 button,
 a,
-select {
+select,
+input {
   -webkit-tap-highlight-color: transparent;
 }
-
-button:focus-visible,
-a:focus-visible,
-select:focus-visible {
-  outline: 3px solid #9fdcc7;
-  outline-offset: 2px;
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+select,
+input:not([type='checkbox']):not([type='range']) {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+input[type='checkbox'],
+input[type='range'] {
+  accent-color: var(--accent);
+}
+a {
+  color: inherit;
+}
+::selection {
+  background: var(--soft);
+  color: var(--ink);
 }
